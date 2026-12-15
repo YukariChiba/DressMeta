@@ -20,11 +20,13 @@ with open("tmp/tmp.json") as rf:
 with open("tmp/tmp-lite.json") as rf:
     jl = json.load(rf)
 
-for folder in j:
-    if folder["type"] == "directory":
-        arr = loop_dir(folder, "")
-        if len(arr) != 0:
-            d[folder["name"]] = arr
+for group in j:
+    if group["type"] == "directory":
+        for folder in group.get("contents", []):
+            if folder["type"] == "directory":
+                arr = loop_dir(folder, "/" + group["name"])
+                if len(arr) != 0:
+                    d[folder["name"]] = arr
 
 for folder in jl:
     if folder["type"] == "directory":
