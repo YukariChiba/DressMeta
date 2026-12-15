@@ -12,8 +12,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7
-      with:
-        submodules: 'true'
+    - name: Clone latest Dress repositories
+      run: |
+        git clone --depth 1 https://github.com/Cute-Dress/Dress dress
+        git clone --depth 1 https://github.com/KiritakeKumi/Dress-Lite dress-lite
     - name: Run jobs
       run: ./run.sh
     - name: Deploy Result
