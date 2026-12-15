@@ -3,22 +3,21 @@ name: cronjob
 on:
   schedule:
     - cron: '0 0 * * *'
+  workflow_dispatch:
   push:
-    branches: [ main ]
-  pull_request:
     branches: [ main ]
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v7
       with:
         submodules: 'true'
     - name: Run jobs
       run: ./run.sh
     - name: Deploy Result
-      uses: JamesIves/github-pages-deploy-action@4.1.4
+      uses: JamesIves/github-pages-deploy-action@v4
       with:
         branch: data
         folder: data
